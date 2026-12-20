@@ -4,13 +4,11 @@ Description and owners are in the [domain registry](../registry.yml).
 
 ## Current process
 
-Data stewards maintain org units, locations and the company calendar in one hub, which other
-systems refer to by code. Changes to the organization are recorded with the date they took
-effect, and retired units are kept.
+Nothing recorded yet.
 
 ## Source documents
 
-- [Master data hub](sources/master-data.md)
+Nothing recorded yet.
 
 ## Decisions
 

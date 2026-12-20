@@ -9,14 +9,6 @@ the root [README](../README.md#commands) lists its commands. `scripts/check.py` 
 quality gate. `scripts/source_documents.py` reports, shows and records changes to
 [source documents](../README.md#source-documents).
 
-<!-- tasks:begin -->
-`scripts/pipeline.py` runs, serves and verifies the pipeline, which spans several tasks.
-
-Parts of shared files between `tasks:begin` and `tasks:end` comments only serve the demo's tasks.
-[Clearing the tasks](../README.md#clearing-the-tasks-too) removes them, so mark anything you add
-that depends on one.
-
-<!-- tasks:end -->
 ## Claude skills
 
 The `platform` plugin guides [Claude Code](https://code.claude.com/docs) through managing

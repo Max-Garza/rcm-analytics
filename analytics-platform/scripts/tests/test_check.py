@@ -40,21 +40,6 @@ def test_passes_when_there_are_no_files_to_check(tmp_path: Path) -> None:
     assert check.main(tmp_path, check.FILE_GATES) == 0
 
 
-# tasks:begin
-def test_the_pipeline_is_verified_last_as_a_script(tmp_path: Path) -> None:
-    """The check command runs the pipeline script itself, not a module."""
-    commands: list[Sequence[str]] = []
-
-    def record(command: Sequence[str], cwd: Path) -> int:
-        commands.append(command)
-        return 0
-
-    check.run_gates(check.GATES, tmp_path, record)
-
-    assert commands[-1] == (sys.executable, "analytics-platform/scripts/pipeline.py", "verify")
-
-
-# tasks:end
 def test_fails_and_identifies_the_gate(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """A real violation makes the command unsuccessful and leaves the file alone."""
     source = b"import os\n"

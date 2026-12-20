@@ -3,12 +3,6 @@
 A demonstration of how to structure and scale an analytics monorepo. The demo is deliberately
 small: the structure is the point, and your warehouse and tools will probably differ.
 
-<!-- tasks:begin -->
-It follows made-up HR data from source files to shared metrics, then to the work built on them:
-a dashboard, a write tool, an analysis, a data pull, a rule-based risk flag and a spreadsheet
-report.
-
-<!-- tasks:end -->
 Registries list the domains and tasks, scripts add and remove them, and Claude skills guide the
 same work.
 
@@ -33,14 +27,6 @@ Ruff, SQLFluff, yamllint, pytest, pre-commit and GitHub Actions for development.
 | [`analytics-platform/`](analytics-platform/README.md) | Shared libraries, scripts, standards |
 | [`domains/`](domains/registry.yml) | Which business domains exist, who owns them, how they work |
 | [`tasks/`](tasks/registry.yml) | Which task folders exist and how each is organized |
-| [`data-ingestion/`](data-ingestion/README.md) | Source-to-warehouse pipelines |
-| [`data-modeling/`](data-modeling/README.md) | dbt models |
-| [`semantic-modeling/`](semantic-modeling/README.md) | Cube semantic layer |
-| [`business-intelligence/`](business-intelligence/README.md) | Dashboards and write tools |
-| [`data-analysis/`](data-analysis/README.md) | One-off analyses |
-| [`data-pulls/`](data-pulls/README.md) | Custom data requests |
-| [`predictive-modeling/`](predictive-modeling/README.md) | Rule engines and machine learning |
-| [`reverse-etl/`](reverse-etl/README.md) | Deliverables produced from warehouse data |
 | [`_data-generation/`](_data-generation/README.md) | Synthetic source data |
 | `_example-sops/` | Made-up procedures and standards, part of the demo |
 
@@ -56,14 +42,6 @@ uv sync
 uv run pre-commit install
 ```
 
-<!-- tasks:begin -->
-Cube also needs [Node.js](https://nodejs.org/) 20 or later and its own packages:
-
-```sh
-npm ci --prefix semantic-modeling
-```
-
-<!-- tasks:end -->
 Check that everything works, then generate the [source data](_data-generation/README.md):
 
 ```sh
@@ -71,29 +49,6 @@ uv run python analytics-platform/scripts/check.py
 uv run python -m data_generation generate
 ```
 
-<!-- tasks:begin -->
-Then run the pipeline:
-
-```sh
-uv run python analytics-platform/scripts/pipeline.py run
-```
-
-It [loads the sources](data-ingestion/README.md), [builds and tests the
-models](data-modeling/README.md) and, only if all of that succeeds, publishes each mart to
-`data/published/` as Parquet. To query the metrics, [start Cube](semantic-modeling/README.md#run-it):
-
-```sh
-uv run python analytics-platform/scripts/pipeline.py serve
-```
-
-[Dashboards and write tools](business-intelligence/README.md) are Streamlit apps, run on this
-machine only. For example:
-
-```sh
-uv run python -m streamlit run business-intelligence/templates/dashboard/app.py
-```
-
-<!-- tasks:end -->
 ## Workflow
 
 1. Create a feature branch: `git switch -c <name>`.
@@ -103,11 +58,6 @@ uv run python -m streamlit run business-intelligence/templates/dashboard/app.py
    `uv run ruff check --fix .` fix much of what it reports for Python.
 4. Commit and open a pull request. CI runs the same check command.
 
-<!-- tasks:begin -->
-The check command also runs the whole pipeline on a small temporary data set, leaving `data/`
-alone.
-
-<!-- tasks:end -->
 The local hooks refuse commits on `main` and run the checks, but they can be skipped. What
 actually protects `main` is a GitHub ruleset, applied once by a repository administrator
 with the [`gh`](https://cli.github.com/) CLI:
@@ -267,16 +217,6 @@ Code owners are listed but their review is not required, because a single mainta
 approve their own pull request. With more than one maintainer, set `require_code_owner_review`
 to `True` in `analytics-platform/scripts/protect_main.py` and run that script again.
 
-<!-- tasks:begin -->
-## Using the semantic model (suggested, not enforced)
-
-- Prefer Cube for business metrics, so the same number matches everywhere.
-- Reading marts directly is reasonable for row-level work, such as record lists, model
-  training data and bulk extracts.
-- Avoid reading raw or staging tables downstream, except for work like data quality analysis.
-- If Cube controls access to sensitive data, remember that direct reads bypass it.
-
-<!-- tasks:end -->
 ## License
 
 [MIT](LICENSE)

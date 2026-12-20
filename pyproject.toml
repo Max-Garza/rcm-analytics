@@ -12,45 +12,18 @@ dependencies = []
 members = [
     "_data-generation",
     "analytics-platform/libs/analytics_core",
-    "analytics-platform/libs/analytics_data",
-    "analytics-platform/libs/analytics_streamlit",
-    "business-intelligence",
-    "data-analysis",
-    "data-ingestion",
-    "data-modeling",
-    "data-pulls",
-    "predictive-modeling",
-    "reverse-etl",
 ]
 
 [tool.uv.sources]
 analytics-core = { workspace = true }
-analytics-data = { workspace = true }
-analytics-streamlit = { workspace = true }
-business-intelligence = { workspace = true }
-data-analysis = { workspace = true }
 data-generation = { workspace = true }
-data-ingestion = { workspace = true }
-data-modeling = { workspace = true }
-data-pulls = { workspace = true }
-predictive-modeling = { workspace = true }
-reverse-etl = { workspace = true }
 
 [dependency-groups]
 dev = [
     "analytics-core",
-    "analytics-data",
-    "analytics-streamlit",
-    "business-intelligence",
-    "data-analysis",
     "data-generation",
-    "data-ingestion",
-    "data-modeling",
-    "data-pulls",
-    "predictive-modeling",
     "pre-commit",
     "pytest",
-    "reverse-etl",
     "ruamel-yaml>=0.19.1",
     "ruff",
     "sqlfluff",
@@ -72,11 +45,6 @@ convention = "google"
 dialect = "duckdb"
 max_line_length = 100
 
-# tasks:begin
-[tool.sqlfluff.templater.jinja]
-load_macros_from_path = "data-modeling/macros"
-
-# tasks:end
 [tool.pytest.ini_options]
 # importlib mode lets different tasks reuse test file names.
 addopts = ["--import-mode=importlib", "--strict-markers"]
