@@ -9,9 +9,12 @@ __pycache__/
 build/
 dist/
 
-# Data files
-/data/
+# Data files. Only what the generator writes to data/ is committed.
+/data/*
+!/data/landing/
+!/data/rcm.duckdb
 *.duckdb
+!/data/rcm.duckdb
 *.duckdb.wal
 *.parquet
 

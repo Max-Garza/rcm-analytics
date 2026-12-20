@@ -19,7 +19,17 @@ OWNERSHIP_FILE = "ownership.yml"
 RESERVED_DOMAIN = "master"
 # Top-level folders that are not tasks. Hidden folders are ignored as well.
 PLATFORM_FOLDERS = frozenset(
-    {"_data-generation", "_example-sops", "analytics-platform", "domains", "openspec", "tasks"}
+    {
+        "_data-generation",
+        "_example-sops",
+        "analytics-platform",
+        "data",
+        "docs",
+        "domains",
+        "learning",
+        "openspec",
+        "tasks",
+    }
 )
 
 _SLUG = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")

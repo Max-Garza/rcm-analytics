@@ -1,1 +1,1 @@
-"""Generate fictional source-system data for the demo."""
+"""Mock-data generators for every RCM domain, run in lifecycle order by __main__.py."""

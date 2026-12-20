@@ -1,0 +1,151 @@
+PROV_ID,NPI,PROV_NM,SPECIALTY_CD,REC_EFF_DT,REC_END_DT,CUR_REC_IND
+PRV0001,1533277021,Dr. Bramble Nightshade,Diagnostic Radiology,2021-11-01,,Y
+PRV0002,1021818346,Dr. Fig Cloverfield,Orthopedic Surgery,2021-11-01,,Y
+PRV0003,1599568535,Dr. Sparrow Pepperidge,Cardiology,2021-11-01,,Y
+PRV0004,1311172543,Dr. Sage Exampleton,General Surgery,2021-11-01,,Y
+PRV0005,1110605126,Dr. Prototype Honeycutt,Orthopedic Surgery,2021-11-01,,Y
+PRV0006,1125146788,Dr. Bramble Exampleton,Family Medicine,2021-11-01,,Y
+PRV0007,1491445349,Dr. Test Pepperidge,Family Medicine,2021-11-01,,Y
+PRV0008,1505894880,Dr. Birch Thistlewood,Family Medicine,2021-11-01,,Y
+PRV0009,1352621069,Dr. Hazel Doe,Diagnostic Radiology,2021-11-01,,Y
+PRV0010,1414873211,Dr. Mock Thistlewood,Orthopedic Surgery,2021-11-01,,Y
+PRV0011,1263269224,Dr. Saffron Doe,General Surgery,2021-11-01,,Y
+PRV0012,1977771501,Dr. Prototype Trialwick,Family Medicine,2021-11-01,,Y
+PRV0013,1715077821,Dr. Ember Sparrowgrass,Diagnostic Radiology,2021-11-01,,Y
+PRV0014,1240906556,Dr. Clementine Placeholderton,Orthopedic Surgery,2021-11-01,,Y
+PRV0015,1892564760,Dr. Trial Thistlewood,Cardiology,2021-11-01,,Y
+PRV0016,1477884489,Dr. Saffron Sample,Orthopedic Surgery,2021-11-01,,Y
+PRV0017,1382382358,Dr. Prototype Prototype,General Surgery,2021-11-01,,Y
+PRV0018,1919267410,Dr. Baxter Brambleberry,Cardiology,2021-11-01,,Y
+PRV0019,1449465393,Dr. Saffron Mockridge,Cardiology,2021-11-01,,Y
+PRV0020,1555673703,Dr. Basil Nightshade,Diagnostic Radiology,2021-11-01,,Y
+PRV0021,1781120865,Dr. Clementine Draftwood,Emergency Medicine,2021-11-01,,Y
+PRV0022,1840393333,Dr. Birch Cloverfield,Cardiology,2021-11-01,,Y
+PRV0023,1980783900,Dr. Draft Stonebrook,Orthopedic Surgery,2021-11-01,,Y
+PRV0024,1893039747,Dr. Demo Stonebrook,General Surgery,2021-11-01,,Y
+PRV0025,1300165501,Dr. Cricket Honeycutt,Diagnostic Radiology,2021-11-01,,Y
+PRV0026,1215720605,Dr. Demo Fairweather,Family Medicine,2021-11-01,,Y
+PRV0027,1797742912,Dr. Thistle Doe,Family Medicine,2021-11-01,,Y
+PRV0028,1034064742,Dr. Bramble Sample,General Surgery,2021-11-01,,Y
+PRV0029,1212004391,Dr. Pepper Brambleberry,Diagnostic Radiology,2021-11-01,,Y
+PRV0030,1323111974,Dr. Lumen Larkspur,General Surgery,2021-11-01,,Y
+PRV0031,1173065291,Dr. River Fictionworth,Emergency Medicine,2021-11-01,,Y
+PRV0032,1570990868,Dr. Sunny Fairweather,Emergency Medicine,2021-11-01,,Y
+PRV0033,1553313203,Dr. Hollis Stonebrook,General Surgery,2021-11-01,,Y
+PRV0034,1067275095,Dr. Quill Fairweather,Cardiology,2021-11-01,,Y
+PRV0035,1622614009,Dr. Bramble Pepperidge,General Surgery,2021-11-01,,Y
+PRV0036,1786091282,Dr. Fennel Brambleberry,Cardiology,2021-11-01,,Y
+PRV0037,1753237668,Dr. Lumen Sparrowgrass,Diagnostic Radiology,2021-11-01,,Y
+PRV0038,1512413738,Dr. Example Featherstone,Diagnostic Radiology,2021-11-01,,Y
+PRV0039,1174456213,Dr. Lumen Fairweather,General Surgery,2021-11-01,,Y
+PRV0040,1531214132,Dr. Cricket Moonwhistle,Family Medicine,2021-11-01,,Y
+PRV0041,1693241966,Dr. Basil Sparrowgrass,General Surgery,2021-11-01,,Y
+PRV0042,1679108998,Dr. Cricket Huckleberry,Orthopedic Surgery,2021-11-01,,Y
+PRV0043,1836505451,Dr. Clementine Cloverfield,Family Medicine,2021-11-01,,Y
+PRV0044,1712690712,Dr. Pepper Draftwood,Cardiology,2021-11-01,,Y
+PRV0045,1923939883,Dr. Wren Thistlewood,Family Medicine,2021-11-01,,Y
+PRV0046,1243900089,Dr. Nutmeg Doe,Cardiology,2021-11-01,,Y
+PRV0047,1878772171,Dr. Test Sample,Orthopedic Surgery,2021-11-01,,Y
+PRV0048,1158300917,Dr. Ember Oakhollow,General Surgery,2021-11-01,,Y
+PRV0049,1698783836,Dr. River Mossington,Family Medicine,2021-11-01,,Y
+PRV0050,1452963589,Dr. Pumpkin Sample,General Surgery,2021-11-01,,Y
+PRV0051,1892217442,Dr. Clementine Dummybrook,Cardiology,2021-11-01,,Y
+PRV0052,1321241964,Dr. Ember Honeycutt,Diagnostic Radiology,2021-11-01,,Y
+PRV0053,1504462141,Dr. Hazel Draftwood,Diagnostic Radiology,2021-11-01,,Y
+PRV0054,1750466238,Dr. Placeholder Thistlewood,Orthopedic Surgery,2021-11-01,,Y
+PRV0055,1374811801,Dr. Fig Mossington,Diagnostic Radiology,2021-11-01,,Y
+PRV0056,1344438839,Dr. Basil Larkspur,Orthopedic Surgery,2021-11-01,,Y
+PRV0057,1659883053,Dr. Wren Pepperidge,Family Medicine,2021-11-01,,Y
+PRV0058,1343716680,Dr. Example Placeholderton,Emergency Medicine,2021-11-01,,Y
+PRV0059,1463337533,Dr. Saffron Oakhollow,Orthopedic Surgery,2021-11-01,,Y
+PRV0060,1268139897,Dr. Prototype Doe,Family Medicine,2021-11-01,,Y
+PRV0061,1037335262,Dr. Trial Honeycutt,Cardiology,2021-11-01,,Y
+PRV0062,1322085924,Dr. Cobalt Prototype,General Surgery,2021-11-01,,Y
+PRV0063,1653371791,Dr. Quill Draftwood,Orthopedic Surgery,2021-11-01,,Y
+PRV0064,1869199629,Dr. Baxter Trialwick,Emergency Medicine,2021-11-01,,Y
+PRV0065,1708372184,Dr. Basil Honeycutt,Family Medicine,2021-11-01,,Y
+PRV0066,1352022368,Dr. Fig Dummybrook,Cardiology,2021-11-01,,Y
+PRV0067,1616466488,Dr. Marigold Draftwood,Emergency Medicine,2021-11-01,,Y
+PRV0068,1070995996,Dr. Example Exampleton,Orthopedic Surgery,2021-11-01,,Y
+PRV0069,1449660338,Dr. Hazel Brambleberry,Orthopedic Surgery,2021-11-01,,Y
+PRV0070,1761193994,Dr. River Exampleton,Cardiology,2021-11-01,,Y
+PRV0071,1124368324,Dr. Sparrow Featherstone,General Surgery,2021-11-01,,Y
+PRV0072,1404564353,Dr. Wren Stonebrook,Cardiology,2021-11-01,,Y
+PRV0073,1880272929,Dr. Quill Mossington,Emergency Medicine,2021-11-01,,Y
+PRV0074,1526993720,Dr. Trial Nightshade,Emergency Medicine,2021-11-01,,Y
+PRV0075,1951472832,Dr. Pepper Exampleton,Diagnostic Radiology,2021-11-01,,Y
+PRV0076,1582927683,Dr. Prototype Huckleberry,General Surgery,2021-11-01,,Y
+PRV0077,1255058872,Dr. Test Wildflower,Family Medicine,2021-11-01,,Y
+PRV0078,1458519811,Dr. Pumpkin Mockridge,Cardiology,2021-11-01,,Y
+PRV0079,1873647852,Dr. Plum Trialwick,Emergency Medicine,2021-11-01,,Y
+PRV0080,1550012673,Dr. Zephyr Testerson,Orthopedic Surgery,2021-11-01,,Y
+PRV0081,1960846545,Dr. Sunny Draftwood,Emergency Medicine,2021-11-01,,Y
+PRV0082,1629734274,Dr. Bramble Brambleberry,Cardiology,2021-11-01,,Y
+PRV0083,1681008000,Dr. Plum Exampleton,Diagnostic Radiology,2021-11-01,,Y
+PRV0084,1337745637,Dr. Quill Stonebrook,Cardiology,2021-11-01,,Y
+PRV0085,1571537479,Dr. Nutmeg Huckleberry,Cardiology,2021-11-01,,Y
+PRV0086,1916913742,Dr. Sunny Wildflower,Orthopedic Surgery,2021-11-01,,Y
+PRV0087,1044098193,Dr. Baxter Fictionworth,General Surgery,2021-11-01,,Y
+PRV0088,1316718605,Dr. Prototype Trialwick,Family Medicine,2021-11-01,,Y
+PRV0089,1009386666,Dr. Cricket Winterbourne,Emergency Medicine,2021-11-01,,Y
+PRV0090,1685237972,Dr. Mock Mossington,Diagnostic Radiology,2021-11-01,,Y
+PRV0091,1797340073,Dr. Birch Fairweather,Emergency Medicine,2021-11-01,,Y
+PRV0092,1373762157,Dr. Prototype Mossington,Family Medicine,2021-11-01,,Y
+PRV0093,1183522571,Dr. Prototype Stonebrook,Cardiology,2021-11-01,,Y
+PRV0094,1062426750,Dr. Marigold Cloverfield,Cardiology,2021-11-01,,Y
+PRV0095,1337606938,Dr. Plum Sample,Emergency Medicine,2021-11-01,,Y
+PRV0096,1078621886,Dr. Dummy Cloverfield,Emergency Medicine,2021-11-01,,Y
+PRV0097,1600565011,Dr. Demo Fairweather,Emergency Medicine,2021-11-01,,Y
+PRV0098,1146046689,Dr. Wren Sample,Diagnostic Radiology,2021-11-01,,Y
+PRV0099,1778805403,Dr. Sparrow Testerson,General Surgery,2021-11-01,,Y
+PRV0100,1002857282,Dr. Birch Draftwood,Emergency Medicine,2021-11-01,,Y
+PRV0101,1821443724,Dr. Clementine Moonwhistle,Orthopedic Surgery,2021-11-01,,Y
+PRV0102,1995703352,Dr. Mock Testerson,Orthopedic Surgery,2021-11-01,,Y
+PRV0103,1899831686,Dr. Bramble Fairweather,Orthopedic Surgery,2021-11-01,,Y
+PRV0104,1339341813,Dr. Sage Sample,Diagnostic Radiology,2021-11-01,,Y
+PRV0105,1157276207,Dr. Fennel Testerson,Emergency Medicine,2021-11-01,,Y
+PRV0106,1364382006,Dr. Hazel Fictionworth,General Surgery,2021-11-01,,Y
+PRV0107,1923891487,Dr. Hazel Huckleberry,Diagnostic Radiology,2021-11-01,,Y
+PRV0108,1459083222,Dr. Nutmeg Brambleberry,Family Medicine,2021-11-01,,Y
+PRV0109,1918427958,Dr. Trial Placeholderton,Diagnostic Radiology,2021-11-01,,Y
+PRV0110,1033164240,Dr. Hazel Stonebrook,General Surgery,2021-11-01,,Y
+PRV0111,1026742768,Dr. Baxter Mockridge,General Surgery,2021-11-01,,Y
+PRV0112,1547659668,Dr. Example Brambleberry,Orthopedic Surgery,2021-11-01,,Y
+PRV0113,1855068045,Dr. Clementine Mossington,Diagnostic Radiology,2021-11-01,,Y
+PRV0114,1892925425,Dr. Marigold Moonwhistle,General Surgery,2021-11-01,,Y
+PRV0115,1669985111,Dr. Cobalt Mossington,Emergency Medicine,2021-11-01,,Y
+PRV0116,1357602616,Dr. Sunny Moonwhistle,Orthopedic Surgery,2021-11-01,,Y
+PRV0117,1118849482,Dr. Baxter Trialwick,Orthopedic Surgery,2021-11-01,,Y
+PRV0118,1753948532,Dr. Baxter Dummybrook,Diagnostic Radiology,2021-11-01,,Y
+PRV0119,1655141437,Dr. Lumen Trialwick,General Surgery,2021-11-01,,Y
+PRV0120,1997821571,Dr. Sparrow Featherstone,Orthopedic Surgery,2021-11-01,,Y
+PRV0121,1872327420,Dr. Fig Stonebrook,Diagnostic Radiology,2021-11-01,,Y
+PRV0122,1249847109,Dr. Fennel Fairweather,General Surgery,2021-11-01,,Y
+PRV0123,1327230742,Dr. Fennel Prototype,Orthopedic Surgery,2021-11-01,,Y
+PRV0124,1028360667,Dr. Basil Testerson,Emergency Medicine,2021-11-01,,Y
+PRV0125,1615672615,Dr. Demo Prototype,Orthopedic Surgery,2021-11-01,,Y
+PRV0126,1376969205,Dr. Clove Exampleton,Family Medicine,2021-11-01,,Y
+PRV0127,1357704252,Dr. Trial Draftwood,General Surgery,2021-11-01,,Y
+PRV0128,1174417264,Dr. Echo Oakhollow,Emergency Medicine,2021-11-01,,Y
+PRV0129,1788464432,Dr. Draft Wildflower,Orthopedic Surgery,2021-11-01,,Y
+PRV0130,1408046162,Dr. Placeholder Prototype,Diagnostic Radiology,2021-11-01,,Y
+PRV0131,1988453952,Dr. River Mossington,Emergency Medicine,2021-11-01,,Y
+PRV0132,1910932951,Dr. Pepper Dummybrook,Family Medicine,2021-11-01,,Y
+PRV0133,1362799730,Dr. Bramble Draftwood,Family Medicine,2021-11-01,,Y
+PRV0134,1814337734,Dr. Thistle Nightshade,Orthopedic Surgery,2021-11-01,,Y
+PRV0135,1689717451,Dr. Plum Oakhollow,Diagnostic Radiology,2021-11-01,,Y
+PRV0136,1359072274,Dr. Hollis Moonwhistle,Diagnostic Radiology,2021-11-01,,Y
+PRV0137,1513403338,Dr. Nutmeg Huckleberry,Family Medicine,2021-11-01,,Y
+PRV0138,1462302617,Dr. Clove Thistlewood,Emergency Medicine,2021-11-01,,Y
+PRV0139,1708839522,Dr. Nutmeg Sample,Diagnostic Radiology,2021-11-01,,Y
+PRV0140,1723910984,Dr. Dummy Draftwood,Cardiology,2021-11-01,,Y
+PRV0141,1965061437,Dr. Dummy Fairweather,Orthopedic Surgery,2021-11-01,,Y
+PRV0142,1660092015,Dr. Bramble Draftwood,Family Medicine,2021-11-01,,Y
+PRV0143,1795015052,Dr. Bramble Trialwick,Family Medicine,2021-11-01,,Y
+PRV0144,1694774243,Dr. Hollis Cloverfield,Orthopedic Surgery,2021-11-01,,Y
+PRV0145,1392632460,Dr. Mock Nightshade,Emergency Medicine,2021-11-01,,Y
+PRV0146,1556611691,Dr. Ember Mossington,Cardiology,2021-11-01,,Y
+PRV0147,1304622431,Dr. Basil Nightshade,Family Medicine,2021-11-01,,Y
+PRV0148,1722496694,Dr. Test Mossington,Emergency Medicine,2021-11-01,,Y
+PRV0149,1111881702,Dr. Demo Nightshade,Diagnostic Radiology,2021-11-01,,Y
+PRV0150,1541642144,Dr. River Draftwood,Cardiology,2021-11-01,,Y

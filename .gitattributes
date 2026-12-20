@@ -1,4 +1,6 @@
 * text=auto eol=lf
+# Generated files: keep the exact bytes the generator wrote.
+data/landing/** -text
 *.parquet binary
 *.duckdb binary
 *.xlsx binary

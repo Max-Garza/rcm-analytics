@@ -1,0 +1,5 @@
+FAC_ID,FAC_NM,FAC_TYPE_CD,ST,REC_EFF_DT,REC_END_DT,CUR_REC_IND
+FAC001,Rivertown General Hospital,hospital,OH,2021-11-01,,Y
+FAC002,Lakeside Springs Clinic,clinic,OH,2021-11-01,,Y
+FAC003,Maple Hollow Medical Center,hospital,PA,2021-11-01,,Y
+FAC004,Brightwater Ambulatory Surgery Center,ambulatory_surgery_center,TX,2021-11-01,,Y
