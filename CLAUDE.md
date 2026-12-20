@@ -1,10 +1,14 @@
-# Analytics monorepo demo
+# RCM analytics
 
-This repository demonstrates how to structure and scale an analytics monorepo. The tools
-(DuckDB, dbt, Cube, Streamlit) are replaceable examples; the structure is what matters.
+This repository is for practicing revenue cycle management (RCM) analytics: how healthcare
+providers get paid, from booking a patient to collecting the last dollar. All data is synthetic.
 
-`README.md` covers the layout, setup and workflow. Each task folder's `README.md` says what
-belongs there.
+`docs/proposal.md` explains the purpose and scope. `README.md` covers the layout, setup and
+workflow. `_data-generation/README.md` documents the data.
+
+`learning/` reveals the problems planted in the data and suggests solutions. Its ideas are
+options, not requirements. Do not volunteer its answers to someone who is exploring the data;
+offer a hint or ask first.
 
 Prefer deterministic scripts over AI for any task a script can do.
 

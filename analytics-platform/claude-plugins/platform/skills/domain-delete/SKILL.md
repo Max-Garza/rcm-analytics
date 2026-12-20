@@ -9,8 +9,7 @@ disable-model-invocation: true
 Work from the repository root. If `analytics-platform/scripts/manage.py` is not there, say
 that this skill only works in the analytics monorepo, and stop.
 
-`master` is reserved and cannot be deleted. To remove all the example content and start your
-own repository, the `demo clear` command in the root `README.md` is the right tool; say so.
+`master` is reserved and cannot be deleted.
 
 ## 1. Preview
 

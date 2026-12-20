@@ -1,5 +1,5 @@
 {
-  "name": "analytics-monorepo",
+  "name": "rcm-analytics",
   "description": "Plugins that ship with this repository.",
   "owner": {
     "name": "Analytics platform"

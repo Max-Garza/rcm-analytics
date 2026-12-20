@@ -1,53 +1,83 @@
-# Analytics monorepo
+# RCM analytics
 
-A demonstration of how to structure and scale an analytics monorepo. The demo is deliberately
-small: the structure is the point, and your warehouse and tools will probably differ.
+A place to practice revenue cycle management (RCM) analytics: how healthcare providers get paid,
+from booking a patient to collecting the last dollar. The data is provided and documented. The
+models, analyses, dashboards and everything else are yours to build.
 
-Registries list the domains and tasks, scripts add and remove them, and Claude skills guide the
-same work.
+Read the [proposal](docs/proposal.md) for the purpose, the steps of the revenue cycle and what the
+data covers. New to RCM? The [learning folder](learning/README.md) explains the business and data
+problems and suggests what to build. It contains spoilers.
 
-## Conventions and example tools
+## All data is synthetic
 
-The conventions are what to copy:
-
-- One top-level folder per task type, organized by business domain where that fits.
-- Every piece of work has one primary owning domain and may declare others that depend on it.
-- Shared code and cross-team items live in `analytics-platform/`.
-- One set of quality standards and one check command for every folder.
-- Changes reach `main` only through a pull request with passing checks.
-- Scripts do anything that can be done deterministically; AI is used only at the edges.
-
-The tools are replaceable examples: DuckDB, dbt, Cube and Streamlit for the data work; `uv`,
-Ruff, SQLFluff, yamllint, pytest, pre-commit and GitHub Actions for development.
+Every patient, provider, address and identifier is invented, and meant to look it. Public programs
+such as Medicare are named, but nothing here describes a real person. If something looks real,
+please open an issue.
 
 ## Layout
 
-| Folder | Work that belongs there |
+| Folder | What is there |
 |---|---|
-| [`analytics-platform/`](analytics-platform/README.md) | Shared libraries, scripts, standards |
+| [`docs/`](docs/proposal.md) | What the project is for |
+| [`learning/`](learning/README.md) | Business problems, data problems and ideas to build, for beginners |
+| `data/` | The generated data, as CSV files and a DuckDB database |
+| [`_data-generation/`](_data-generation/README.md) | What the data holds, and the code that makes it |
 | [`domains/`](domains/registry.yml) | Which business domains exist, who owns them, how they work |
-| [`tasks/`](tasks/registry.yml) | Which task folders exist and how each is organized |
-| [`_data-generation/`](_data-generation/README.md) | Synthetic source data |
-| `_example-sops/` | Made-up procedures and standards, part of the demo |
+| [`tasks/`](tasks/registry.yml) | Which kinds of work exist and how each is organized |
+| [`analytics-platform/`](analytics-platform/README.md) | Shared libraries, scripts, standards |
+
+No tasks exist yet, and the only domain is the built-in `master`.
 
 ## Setup
 
 You need [git](https://git-scm.com/) and [`uv`](https://docs.astral.sh/uv/), which installs the
-right Python version itself. No container runtime is needed.
+right Python version itself.
 
 ```sh
-git clone https://github.com/Max-Garza/analytics-monorepo.git
-cd analytics-monorepo
+git clone https://github.com/Max-Garza/rcm-analytics.git
+cd rcm-analytics
 uv sync
 uv run pre-commit install
 ```
 
-Check that everything works, then generate the [source data](_data-generation/README.md):
+On Windows, if `uv` reports a hardlink error in a OneDrive folder, set the environment variable
+`UV_LINK_MODE` to `copy`.
+
+Check that everything works:
 
 ```sh
 uv run python analytics-platform/scripts/check.py
-uv run python -m data_generation generate
 ```
+
+The data is already there. To look at it:
+
+```sh
+uv run python -c "import duckdb; print(duckdb.connect('data/rcm.duckdb', read_only=True).sql('FROM raw.core__payer').df())"
+```
+
+To make it again, after changing the generator for example:
+
+```sh
+uv run python -m data_generation
+```
+
+## Start building
+
+Work is organized by **task**, the kind of work, and then by **domain**, the part of the business.
+Choose your own; the steps in the [proposal](docs/proposal.md#the-revenue-cycle) are one way to
+think about domains. For example, on a [feature branch](#workflow):
+
+```sh
+uv run python analytics-platform/scripts/manage.py task onboard data-analysis \
+  --description "One-off analyses." --domain-folders .
+uv run python analytics-platform/scripts/manage.py domain onboard billing \
+  --name "Billing" --description "Claims and payments." \
+  --business-owner "Billing lead" "Sam Sample" sam.sample@example.com \
+  --code-owner @your-github-handle
+```
+
+The [Claude skills](analytics-platform/README.md#claude-skills) can interview you and do the same.
+See [commands](#commands) for the rest.
 
 ## Workflow
 
@@ -71,8 +101,8 @@ GitHub does not offer rulesets for private repositories on every plan.
 
 ## Domains and ownership
 
-A domain is a distinct part of the business. The demo ships with one, `hr`. Every repository
-also has `master`, which is reserved for master data and shared concepts. [`domains/registry.yml`](domains/registry.yml)
+A domain is a distinct part of the business. `master` always
+exists, reserved for master data and shared concepts. [`domains/registry.yml`](domains/registry.yml)
 names each domain's owners, and [`tasks/registry.yml`](tasks/registry.yml) says where in each
 task folder the domain folders belong.
 
@@ -96,7 +126,7 @@ folder inside them, so its `ownership.yml` must:
 ```yaml
 primary_domain: master
 secondary_domains:  # optional
-  - hr
+  - billing
 ```
 
 Only a source folder may name a `primary_domain`. Folders beneath it inherit that primary and
@@ -109,7 +139,7 @@ registry entry lists them, each a file or a folder inside the repository:
 
 ```yaml
 source_documents:
-  - _example-sops/hr   # a folder or a file
+  - docs/proposal.md   # a file or a folder
 ```
 
 `reviewed.yml`, beside the entry's documentation, records each document as someone last
@@ -155,8 +185,6 @@ editing, deleting and syncing domains and tasks. To run the commands yourself, u
 | `domain delete <slug>` | Lists what would be removed; add `--yes` to remove it |
 | `task onboard <slug> --description <text>` | Adds a task; see `--domain-folders` in its `--help` |
 | `task delete <slug>` | Lists what would be removed; add `--yes` to remove it |
-| `demo clear` | Lists what [clearing the demo](#clearing-the-demo) would change; add `--yes` to apply |
-| `demo clear --tasks` | The same, and [every task goes too](#clearing-the-tasks-too) |
 
 Deleting is refused while work elsewhere declares the domain as secondary, a source folder
 declares it as primary, or a file elsewhere mentions one of its paths; the message names each
@@ -166,43 +194,7 @@ recognised, so a relative link such as `../<domain>/` is not caught. `master` ca
 Deleting a task also removes it from the workspace in `pyproject.toml`, and is refused while
 another project depends on its package. Run `uv lock` afterwards.
 
-### Clearing the demo
-
-To start your own repository from this one, choose **Use this template** on GitHub, clone the
-result and follow the [setup](#setup) from `uv sync`. On a feature branch, clear the demo:
-
-```sh
-uv run python analytics-platform/scripts/manage.py demo clear
-uv run python analytics-platform/scripts/manage.py demo clear --yes
-```
-
-The first lists the changes; the second applies them. It removes the `hr` domain with its
-documentation and work, resets `master` to what a newly added domain has, deletes the source
-folders either of them owns, deletes `data/` and `_example-sops/`, and stops other entries
-listing anything it removed. It also deletes the `cleared-demo.yml` workflow, which tries these
-steps on every pull request here and would have nothing left to clear.
-The structure, the platform and the data generator are untouched, so you can still generate the
-demo data. It refuses once `hr` is gone, and while anything it would keep depends on what it
-would remove.
-
-#### Clearing the tasks too
-
-To bring your own tools and kinds of work, add `--tasks`:
-
-```sh
-uv run python analytics-platform/scripts/manage.py demo clear --tasks
-uv run python analytics-platform/scripts/manage.py demo clear --tasks --yes
-uv lock
-uv sync
-```
-
-This also removes every registered task, including any you added, and the scripts, libraries,
-settings and instructions that only serve them. The registries, ownership, checks, Claude skills
-and data generator stay, ready for your first `domain onboard` and `task onboard`. It is for
-starting out: use it instead of `demo clear`, not after it. It refuses while any domain besides
-`hr` and `master` is registered.
-
-### Copying this structure
+### Owners and protection
 
 A copy gets the files but none of the GitHub settings, so `main` starts unprotected: apply the
 ruleset as described under [Workflow](#workflow).
@@ -210,7 +202,7 @@ ruleset as described under [Workflow](#workflow).
 Replace the handles in `domains/registry.yml` with your own and run `codeowners`: GitHub
 ignores owners who have no access to the repository.
 
-Replace the business owners too; the demo's are made up. Whatever you put there is public in a
+Replace the business owners too; the one listed is made up. Whatever you put there is public in a
 public repository and stays in its history, even after you change it.
 
 Code owners are listed but their review is not required, because a single maintainer cannot
