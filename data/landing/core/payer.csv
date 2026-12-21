@@ -1,0 +1,11 @@
+PAYER_ID,PAYER_NM,PAYER_TYPE_CD,REC_EFF_DT,REC_END_DT,CUR_REC_IND
+PAY01,Alder Health Partners,commercial,2021-11-01,,Y
+PAY02,Brightpath Insurance Co,commercial,2021-11-01,,Y
+PAY03,Clearwater Mutual,commercial,2021-11-01,,Y
+PAY04,Driftwood Assurance,commercial,2021-11-01,,Y
+PAY05,Medicare,medicare,2021-11-01,,Y
+PAY06,Medicare Advantage - Alder Health Partners,medicare_advantage,2021-11-01,,Y
+PAY07,Medicaid,medicaid,2021-11-01,,Y
+PAY08,Medicaid MCO - Brightpath Insurance Co,medicaid_mco,2021-11-01,,Y
+PAY09,Self-Pay,self_pay,2021-11-01,,Y
+PAY10,Workers' Comp - State Fund,workers_comp,2021-11-01,,Y

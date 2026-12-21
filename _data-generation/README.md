@@ -1,48 +1,63 @@
 # Data generation
 
-Python that generates fictional source-system data as Parquet. The data imitates real systems,
-including their quality problems; it is not an analytical model. The company, its places and
-its people are invented.
+Python that generates fictional revenue cycle data. It imitates exports from real systems, with
+their abbreviated column names and coded values; it is not an analytical model. The patients,
+providers, facilities and commercial payers are invented.
+
+The generated data is committed, so you can use it without running anything.
+
+| Output | Holds |
+|---|---|
+| `data/landing/<source>/<table>.csv` | One CSV file per table |
+| `data/rcm.duckdb` | The same tables, in the `raw` schema as `<source>__<table>` |
+
+Opening the database needs DuckDB 2.0 or later; `uv sync` installs a version that works.
+
+## What is in it
+
+| Source | Tables | Covers |
+|---|---|---|
+| [`core`](docs/core.md) | patient, facility, department, provider, payer | Reference data the other sources point to |
+| [`patient_access`](docs/patient-access.md) | registration | Registrations from 2023-11-01 to 2026-10-31 |
+| [`eligibility_verification`](docs/eligibility-verification.md) | check | Insurance checks made for those registrations |
+
+These are the first steps of the [revenue cycle](../docs/proposal.md#the-revenue-cycle). The
+later steps, from prior authorization to write-offs, have no data yet.
+
+## How the tables join
+
+| From | Column | To |
+|---|---|---|
+| `core__department` | `FAC_ID` | `core__facility` |
+| `patient_access__registration` | `PT_ID` | `core__patient` |
+| `patient_access__registration` | `FAC_ID` | `core__facility` |
+| `patient_access__registration` | `DEPT_ID` | `core__department` |
+| `patient_access__registration` | `SCHED_PROV_ID` | `core__provider.PROV_ID` |
+| `patient_access__registration` | `PAYER_ID_CAP` | `core__payer.PAYER_ID` |
+| `eligibility_verification__check` | `REG_ID` | `patient_access__registration` |
+| `eligibility_verification__check` | `PT_ID` | `core__patient` |
+| `eligibility_verification__check` | `PAYER_ID_CHKD` | `core__payer.PAYER_ID` |
 
 ## Run it
 
 ```sh
-uv run python -m data_generation generate
+uv run python -m data_generation
 ```
 
-This writes about 1,200 current staff, 2,100 to 2,200 employment records and 50,000 job
-applications covering 2022-01-01 to 2026-11-30, in a few seconds. `--scale 0.1` makes a smaller
-set and `--seed` a different one. The same code, seed and scale always give the same data.
-
-| Output | Holds |
-|---|---|
-| `data/landing/mdm/` | Org units, locations and calendar, as a data vault |
-| `data/landing/hris/` | Employees, jobs, pay and exits, normalized and effective-dated |
-| `data/landing/ats/` | Candidates, requisitions, applications and their activity log |
-| `data/answer_key/` | True identities and every injected problem, for scoring your work |
-
-Pipelines should read only `data/landing/`. Each run replaces both folders. The source
-documents, with every table and column, are linked from each domain's README.
-
-## What is built in
-
-- Quality problems: no shared identifier between systems, duplicate candidates, rehires under a
-  new identifier, missing or vague exit reasons, back-dated job changes, retired org unit codes
-  and free-text locations.
-- Hiring drop-offs: withdrawals when interview scheduling is slow, more offers declined in one
-  location, and accepted offers that never start.
-- Attrition drivers: early tenure, low pay within band, overdue promotion and a recent manager
-  change, with enough chance that no rule predicts every exit.
+This replaces the CSV files and tables in a few seconds. `--seed` gives a different data set and
+`--db-path` writes elsewhere, with the CSV files in a `landing/` folder beside the database. The
+same code, seed and package versions give the same CSV files. The database file can differ
+between runs even when its contents do not.
 
 ## Change it
 
-Rates and sizes are in [`settings.py`](src/data_generation/settings.py) and columns in
-[`tables.py`](src/data_generation/tables.py). After a change:
+Each source has a module in [`generators/`](src/data_generation/generators), with its sizes and
+rates at the top. After a change:
 
-1. Run `uv run python -m data_generation docs` to update the source documents.
-2. Run the check command. It measures every drop-off and problem, and fails if the data changed
-   until you record the new fingerprint in
-   [`test_determinism.py`](tests/test_determinism.py).
-3. Rerun the analyses and rule engines whose committed notes quote the data, and update them.
+1. Run the generator and commit the new data with the code.
+2. Update the source's page in [`docs/`](docs). A test fails when its columns, types or row
+   counts differ from the data.
 
-The generator stays whole when the demo is cleared, so the data can always be made again.
+To add a source, write its module, call it from
+[`__main__.py`](src/data_generation/__main__.py) after the sources it depends on, and add a page
+to `docs/`.

@@ -51,11 +51,6 @@ reason it gives. Do not create the folders by hand.
 If the task has Python code of its own, add a `pyproject.toml` like those of the other tasks,
 add it to the workspace in the root `pyproject.toml` and run `uv lock`.
 
-<!-- tasks:begin -->
-If its tests need a pipeline build, add their folder to `CHECK_FOLDERS` in
-`analytics-platform/scripts/verify.py`.
-
-<!-- tasks:end -->
 
 ## 4. Verify
 
